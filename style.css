@@ -1,0 +1,544 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff5ca8;
+    --purple: #9b5de5;
+    --yellow: #fee440;
+    --blue: #00bbf9;
+    --green: #00f5d4;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #fff8fc;
+    color: #59365c;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* صفحه اول */
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+            #ffb6d9,
+            #cdb4ff,
+            #a0e7e5,
+            #fff0a8);
+    background-size: 300% 300%;
+    animation: gradient 9s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+@keyframes gradient {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.badge {
+    background: white;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ed4c9b;
+    box-shadow: 0 5px 20px #0001;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #fff;
+    text-shadow: 3px 5px 0 #d65a9a;
+    line-height: 1.7;
+}
+
+.name {
+    display: block;
+    color: #fff000;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.subtitle {
+    font-size: 18px;
+    margin: 20px 0 30px;
+    color: #743c79;
+    font-weight: 700;
+}
+
+.main-btn,
+.pink-btn {
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(45deg, #ff4f9a, #a855f7);
+    box-shadow: 0 8px 20px #d65a9a55;
+    transition: .3s;
+}
+
+.main-btn:hover,
+.pink-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px #d65a9a66;
+}
+
+.scroll-text {
+    margin-top: 65px;
+    color: #754b79;
+    animation: bounce 2s infinite;
+}
+
+/* بادکنک‌ها */
+
+.balloons span {
+    position: fixed;
+    bottom: -100px;
+    font-size: 40px;
+    z-index: 5;
+    pointer-events: none;
+    animation: fly 12s linear infinite;
+}
+
+.balloons span:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.balloons span:nth-child(2) {
+    left: 25%;
+    animation-delay: 3s;
+}
+
+.balloons span:nth-child(3) {
+    left: 45%;
+    animation-delay: 6s;
+}
+
+.balloons span:nth-child(4) {
+    left: 65%;
+    animation-delay: 2s;
+}
+
+.balloons span:nth-child(5) {
+    left: 80%;
+    animation-delay: 5s;
+}
+
+.balloons span:nth-child(6) {
+    left: 92%;
+    animation-delay: 8s;
+}
+
+@keyframes fly {
+    from {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+/* بخش‌های عمومی */
+
+.section {
+    padding: 100px 20px;
+    min-height: 550px;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    font-size: 45px;
+}
+
+.section-title h2 {
+    font-size: clamp(24px, 5vw, 35px);
+    color: #ed4c9b;
+}
+
+.section>p {
+    margin-bottom: 25px;
+}
+
+.letter-card {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 35px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 35px #e8a6d533;
+}
+
+/* پاکت نامه */
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #ff9bc8;
+    border-radius: 10px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    left: 5%;
+    top: 10px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 1s;
+    z-index: 2;
+    opacity: 0;
+    font-size: 12px;
+}
+
+.letter h3 {
+    color: #ed4c9b;
+    margin-bottom: 8px;
+}
+
+.letter p {
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+.letter strong {
+    color: #a855f7;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff79b8;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 10px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    background: #ffb1d5;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: .7s;
+    z-index: 4;
+}
+
+.heart {
+    position: absolute;
+    top: 65px;
+    left: 43%;
+    z-index: 5;
+    font-size: 35px;
+    transition: .5s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-145px);
+    height: 270px;
+    z-index: 6;
+    overflow-y: auto;
+}
+
+.envelope.open .heart {
+    opacity: 0;
+}
+
+/* کیک */
+
+.cake-section {
+    background: linear-gradient(180deg, #fff1f8, #fff8dc);
+}
+
+.cake {
+    position: relative;
+    width: 230px;
+    height: 210px;
+    margin: 55px auto 25px;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: absolute;
+    border-radius: 15px 15px 8px 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cake-bottom {
+    width: 210px;
+    height: 65px;
+    bottom: 15px;
+    background: #ff6fae;
+}
+
+.cake-middle {
+    width: 175px;
+    height: 55px;
+    bottom: 75px;
+    background: #b388ff;
+}
+
+.cake-top {
+    width: 140px;
+    height: 48px;
+    bottom: 125px;
+    background: #ffe66d;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 230px;
+    height: 14px;
+    border-radius: 50%;
+    background: #9b5de5;
+}
+
+.candle {
+    position: absolute;
+    width: 12px;
+    height: 50px;
+    background: repeating-linear-gradient(45deg, white, white 5px, #ff4f9a 5px, #ff4f9a 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 170px;
+    z-index: 2;
+}
+
+.flame {
+    position: absolute;
+    bottom: 218px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 3;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.15);
+    }
+}
+
+.flame.off {
+    display: none;
+}
+
+.cake-message {
+    color: #ed4c9b;
+    font-weight: 800;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* هدیه */
+
+.gift {
+    margin: 25px auto;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gift-emoji {
+    font-size: 130px;
+    animation: bounce 1.5s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+.gift-message {
+    display: none;
+    max-width: 550px;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #ffb6d9, #cdb4ff);
+    padding: 30px;
+    border-radius: 25px;
+    color: #713a77;
+    animation: appear .7s ease;
+}
+
+.gift-message h2 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.gift-message p {
+    line-height: 2;
+}
+
+.gift-message h3 {
+    margin-top: 20px;
+}
+
+.gift-message.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* پایان */
+
+.final-section {
+    background: linear-gradient(135deg, #ff9ecf, #a78bfa, #7dd3fc);
+    padding: 100px 20px;
+    color: white;
+}
+
+.final-section h1 {
+    font-size: clamp(30px, 7vw, 50px);
+    margin: 20px 0;
+}
+
+.final-section p {
+    font-size: 17px;
+    line-height: 2;
+}
+
+.final-small {
+    margin: 15px 0 30px;
+}
+
+.rainbow {
+    font-size: 45px;
+}
+
+#confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 20px;
+    background: #59365c;
+    color: white;
+    direction: ltr;
+    font-size: 13px;
+}
+
+/* موبایل */
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 20px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 70px 15px;
+    }
+
+    .letter-card {
+        padding: 25px 10px;
+    }
+
+    .envelope {
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: 5px;
+    }
+
+    .gift-emoji {
+        font-size: 100px;
+    }
+}
